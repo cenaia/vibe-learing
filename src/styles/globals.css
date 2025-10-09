@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply h-full;
+  }
+
+  body {
+    @apply h-full m-0 p-0 font-sans antialiased;
+    @apply bg-light-bg text-light-text;
+  }
+
+  /* Dark mode */
+  html.dark body {
+    @apply bg-dark-bg text-dark-text;
+  }
+
+  /* Ensure mobile viewport */
+  #root {
+    @apply h-full w-full;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .tap-target {
+    @apply min-w-[44px] min-h-[44px];
+  }
+
+  .safe-area-inset {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Animations */
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* MathJax container */
+.mathjax-container {
+  @apply overflow-x-auto;
+}
+
+/* Image orientation fix */
+img {
+  image-orientation: from-image;
+}

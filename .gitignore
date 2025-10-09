@@ -1,0 +1,47 @@
+# === Node ===
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+
+# === Build / Output ===
+dist/
+coverage/
+*.local
+*.log
+
+# === Environment & Keys ===
+.env
+.env.*
+!.env.example
+
+# === IDE & System ===
+.DS_Store
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+
+# === TypeScript & Cache ===
+*.tsbuildinfo
+.cache/
+.tmp/
+vite.config.timestamp-*
+
+# === Test Artifacts ===
+/tests/**/*.snap
+.vitest/
+vitest.config.*
+
+# === PWA / Generated assets ===
+manifest.webmanifest
+service-worker.js
+
+# === macOS ===
+.AppleDouble
+.Trashes
+._*
+
+# === Optional: Docs or local AI notes ===
+CLAUDE.md
