@@ -1,128 +1,92 @@
 # Vibe Learning
 
-AI-powered problem solving assistant - mobile-first web app.
+Vibe Learning is a fully client-side AI problem-solving assistant designed for mobile browsers. It combines OCR with large language models to walk through coding and math problems, stream the reasoning steps, and render Markdown + LaTeX just like Jupyter notebooks.
 
-## Overview
+## Highlights
 
-Vibe Learning is a 100% client-side web application that helps solve coding and math problems using LLM-powered OCR and step-by-step tutoring. Built with mobile-first design for iOS and Android browsers.
-
-### Key Features
-
-- 📸 **Image OCR**: Extract text from any image format (HEIC, JPEG, PNG, WEBP)
-- 🤖 **AI Tutoring**: Step-by-step problem solving with thinking process
-- 💾 **Local Storage**: All data stored in browser IndexedDB
-- 🌓 **Dark Mode**: True black background for OLED screens
-- 🌍 **i18n Ready**: English and Chinese support
-- 📱 **PWA**: Install as native app on mobile
-- 🔒 **Privacy**: API keys never leave your device
+- 📸 **Multi-format OCR**: Capture questions from HEIC, JPEG, PNG, WEBP, and more, then convert them into editable text.
+- 🤖 **Transparent Reasoning**: Watch the model stream its thinking process and convert it to Markdown + MathJax (`Render` button).
+- 💾 **100% Local Storage**: Everything stays in the browser via IndexedDB—no servers required.
+- 🌓 **Mobile & Dark Mode**: Tailwind-powered, mobile-first UI with OLED-friendly true black dark theme.
+- 🌍 **Bilingual UI**: English and Chinese translations ready to go.
+- 📱 **Installable PWA**: Add to home screen and use offline for the core workflow.
+- 🔒 **Privacy-first**: Your API key never leaves the device.
 
 ## Tech Stack
 
-- **Framework**: Vite + React 18 + TypeScript
-- **Styling**: Tailwind CSS (mobile-first, dark mode)
-- **State**: Zustand with persistence
-- **Storage**: IndexedDB via Dexie
-- **Icons**: Iconify + Lucide React
-- **i18n**: i18next
-- **Math**: MathJax v3 (deferred rendering)
+- **Framework**: Vite + React 18 + TypeScript  
+- **Styling**: Tailwind CSS (mobile-first, dark mode)  
+- **State**: Zustand with persistence  
+- **Storage**: Dexie-powered IndexedDB  
+- **Internationalization**: i18next  
+- **Math Rendering**: MathJax v3 (on-demand typesetting)  
 - **PWA**: vite-plugin-pwa
 
-## Setup
+## Getting Started
 
-### Prerequisites
-
-- Node.js 18+ and npm
-
-### Installation
+> Requirements: Node.js 18+ and npm.
 
 ```bash
 # Install dependencies
 npm install --legacy-peer-deps
 
-# Start development server
+# Start the dev server
 npm run dev
 
 # Build for production
 npm run build
 
-# Preview production build
+# Preview the production build
 npm run preview
 ```
 
-### NPM Cache Permission Issue
-
-If you encounter npm cache permission errors:
+Encounter npm cache permission issues?
 
 ```bash
-# Fix npm cache ownership (macOS/Linux)
 sudo chown -R $(id -u):$(id -g) "$HOME/.npm"
-
-# Then retry installation
 npm install --legacy-peer-deps
 ```
 
-## Development
+## Usage Guide
 
-### Project Structure
+1. **Settings** – Enter your API key and choose the target model.
+2. **Start Solving** – Upload a question image or paste text.
+3. **Recognize** – Run OCR to extract the prompt; add optional context under extra sections.
+4. **Solve** – Watch the live stream of the assistant’s reasoning and answer.
+5. **Render** – Click the `Render` button to collapse the raw stream and view Markdown + LaTeX output.
+6. **History** – Revisit previous sessions, copy results, re-run (`Ask Again`), or issue follow-up questions.
+
+## Project Structure
 
 ```
 /src
-  /app          - App.tsx, router.tsx
-  /pages        - Home, Settings, Prepare, Verify, Solve, History
-  /components   - Reusable UI components
-  /state        - Zustand stores (settings, sessions)
-  /lib          - Core utilities (openai, ocr, solve, images, storage)
-  /types        - TypeScript type definitions
-  /styles       - Global CSS and Tailwind config
+  /app        - App.tsx and routing
+  /pages      - Home, Settings, Prepare, Verify, Solve, History
+  /components - Reusable UI building blocks
+  /state      - Zustand stores for settings and sessions
+  /lib        - Core utilities: OCR, LLM calls, storage, math
+  /types      - Shared TypeScript definitions
+  /styles     - Global styling and Tailwind config
 ```
 
-### Key Configuration
+## Deployment Tips
 
-- **Base URL**: Set in `vite.config.ts` for GitHub Pages deployment
-- **API Key**: Stored locally, never in code
-- **Model**: User-configurable, OpenAI-compatible endpoint
-
-## Usage
-
-1. **Settings**: Configure API key and model ID
-2. **Start Solving**: Upload problem image
-3. **Recognize**: OCR extracts text from image
-4. **Verify**: Add optional context
-5. **Solve**: Stream thinking + answer with MathJax
-6. **History**: View past sessions with swipe-to-delete
-
-## Deployment
-
-### GitHub Pages
+Suitable for static hosting (GitHub Pages, Netlify, etc.):
 
 ```bash
-# Build with correct base path
 npm run build
-
-# Deploy dist/ to gh-pages branch
 ```
 
-See [deployment workflow](.github/workflows/deploy.yml) for automated CI/CD.
-
-## Architecture Highlights
-
-- **Mobile Image Handling**: HEIC support, EXIF orientation, downscaling
-- **Streaming**: Token-by-token LLM responses with retry-once policy
-- **MathJax**: Deferred rendering after stream completes (memory safety)
-- **Swipe Gestures**: Native-like swipe-to-delete on History
-- **Export**: JSON with embedded images (filename: `vibe coding-YYYYMMDD-HHmm.json`)
+Deploy the `dist/` directory to your hosting provider. See the CI example in `.github/workflows/deploy.yml`.
 
 ## Security & Privacy
 
-- API key stored in browser localStorage only
-- Direct browser-to-LLM calls (no backend)
-- No analytics or tracking
-- Export excludes API key by default
+- API keys reside solely in browser storage.
+- The browser communicates directly with the LLM endpoint—no intermediary servers.
+- No analytics or tracking scripts.
+- Exports omit credentials by default.
 
-## License
+## License & Contributing
 
-MIT
-
-## Contributing
-
-See [CLAUDE.md](./CLAUDE.md) for development guidance.
+Vibe Learning is released under the MIT License.  
+Contribution guidelines and additional notes are available in [CLAUDE.md](./CLAUDE.md).
