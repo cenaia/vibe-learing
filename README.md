@@ -1,32 +1,45 @@
-# Vibe Learning
+Vibe Learning
 
-Vibe Learning is a fully client-side AI problem-solving assistant designed for mobile browsers. It combines OCR with large language models to walk through coding and math problems, stream the reasoning steps, and render Markdown + LaTeX just like Jupyter notebooks.
+Vibe Learning is a website designed to simplify how students use large language models (LLMs) to solve problems.
+It streamlines the workflow by using multimodal models for handwritten and problem text recognition, allowing students to convert their written solution steps into text that’s easy for reasoning-based LLMs to understand.
+It comes with pre-tuned prompts and an easy setup — just configure your API once and start using it right away.
 
-## Highlights
+⸻
 
-- 📸 **Multi-format OCR**: Capture questions from HEIC, JPEG, PNG, WEBP, and more, then convert them into editable text.
-- 🤖 **Transparent Reasoning**: Watch the model stream its thinking process and convert it to Markdown + MathJax (`Render` button).
-- 💾 **100% Local Storage**: Everything stays in the browser via IndexedDB—no servers required.
-- 🌓 **Mobile & Dark Mode**: Tailwind-powered, mobile-first UI with OLED-friendly true black dark theme.
-- 🌍 **Bilingual UI**: English and Chinese translations ready to go.
-- 📱 **Installable PWA**: Add to home screen and use offline for the core workflow.
-- 🔒 **Privacy-first**: Your API key never leaves the device.
+Core Features
+	•	✅ OpenAI-Compatible API – Built on the OpenAI API format with streaming output support.
+	•	📸 Multi-Format Image Recognition – Supports HEIC, JPEG, PNG, WEBP, and more; automatically performs OCR on problem images or photos.
+	•	🤖 Visualized Reasoning Process – Real-time streaming of the model’s step-by-step reasoning, with one-click rendering of Markdown + LaTeX (MathJax v3), achieving a Jupyter-like effect.
+	•	💾 Local Data Storage – All problems, steps, and history are stored locally in the browser via IndexedDB — no server needed.
+	•	🌓 Dark Mode & Mobile Optimization – A mobile-first UI built with Tailwind CSS, supporting OLED true-black theme.
+	•	🌍 Multilingual Support – Built-in English and Chinese internationalization.
+	•	📱 PWA Application – Can be installed to the home screen and used offline for core features.
+	•	🔒 Privacy & Security – API keys are stored locally only; never sent to any backend.
+	•	✅ Memory-Friendly Rendering – Manual “Render” button for LaTeX (currently non-functional).
 
-## Tech Stack
+⸻
 
-- **Framework**: Vite + React 18 + TypeScript  
-- **Styling**: Tailwind CSS (mobile-first, dark mode)  
-- **State**: Zustand with persistence  
-- **Storage**: Dexie-powered IndexedDB  
-- **Internationalization**: i18next  
-- **Math Rendering**: MathJax v3 (on-demand typesetting)  
-- **PWA**: vite-plugin-pwa
+Tech Stack Overview
+	•	Framework: Vite + React 18 + TypeScript
+	•	Styling: Tailwind CSS (mobile-first, dark mode)
+	•	State Management: Zustand (with persistence)
+	•	Data Storage: Dexie (IndexedDB wrapper)
+	•	Internationalization: i18next
+	•	Math Rendering: MathJax v3 (lazy-loaded)
+	•	PWA: vite-plugin-pwa
 
-## Getting Started
+⸻
 
-> Requirements: Node.js 18+ and npm.
+Pending Features (vibe-coding section)
+	•	Fix LaTeX rendering issues (see Jupyter Lab for reference)
+	•	Add multimodal toggle option
 
-```bash
+⸻
+
+Installation & Run
+
+Requires Node.js 18+ and npm.
+
 # Install dependencies
 npm install --legacy-peer-deps
 
@@ -38,55 +51,60 @@ npm run build
 
 # Preview the production build
 npm run preview
-```
 
-Encounter npm cache permission issues?
+If you encounter npm permission issues, try:
 
-```bash
 sudo chown -R $(id -u):$(id -g) "$HOME/.npm"
 npm install --legacy-peer-deps
-```
 
-## Usage Guide
 
-1. **Settings** – Enter your API key and choose the target model.
-2. **Start Solving** – Upload a question image or paste text.
-3. **Recognize** – Run OCR to extract the prompt; add optional context under extra sections.
-4. **Solve** – Watch the live stream of the assistant’s reasoning and answer.
-5. **Render** – Click the `Render` button to collapse the raw stream and view Markdown + LaTeX output.
-6. **History** – Revisit previous sessions, copy results, re-run (`Ask Again`), or issue follow-up questions.
+⸻
 
-## Project Structure
+How to Use
+	1.	Settings – Enter your API base URL, token, and model name in the Settings page.
+	2.	Prepare Problem – Upload or take a photo of the problem (optionally include your solution steps or official answers), then click “Recognize.”
+	3.	Add Context – Supplement with steps, notes, or background info if needed.
+	4.	Solve – Click “Start Solving” to watch the model’s live reasoning process.
+	5.	Render – Once done, click “Render” to format the final Markdown + LaTeX output (currently unavailable).
+	6.	History – Review, copy, or continue previous sessions under “History.”
 
-```
+⸻
+
+Project Structure (Overview)
+
 /src
   /app        - App.tsx and routing
   /pages      - Home, Settings, Prepare, Verify, Solve, History
-  /components - Reusable UI building blocks
-  /state      - Zustand stores for settings and sessions
-  /lib        - Core utilities: OCR, LLM calls, storage, math
-  /types      - Shared TypeScript definitions
-  /styles     - Global styling and Tailwind config
-```
+  /components - Reusable UI components
+  /state      - Zustand stores
+  /lib        - Core utilities: OCR, LLM, storage, etc.
+  /types      - TypeScript type definitions
+  /styles     - Global styles & Tailwind config
 
-## Deployment Tips
 
-Suitable for static hosting (GitHub Pages, Netlify, etc.):
+⸻
 
-```bash
+Deployment Tips
+
+Suitable for static hosting like GitHub Pages:
+
 npm run build
-```
 
-Deploy the `dist/` directory to your hosting provider. See the CI example in `.github/workflows/deploy.yml`.
+Then deploy the contents of the dist/ folder to your target service.
+Example CI/CD setup: .github/workflows/deploy.yml.
 
-## Security & Privacy
+⸻
 
-- API keys reside solely in browser storage.
-- The browser communicates directly with the LLM endpoint—no intermediary servers.
-- No analytics or tracking scripts.
-- Exports omit credentials by default.
+Security & Privacy
+	•	API keys are only stored locally in the browser’s localStorage.
+	•	All API requests go directly from the browser to your chosen model endpoint — no intermediary servers.
+	•	No analytics, telemetry, or tracking scripts are included.
+	•	When exporting history, sensitive credentials are automatically excluded.
 
-## License & Contributing
+⸻
 
-Vibe Learning is released under the MIT License.  
-Contribution guidelines and additional notes are available in [CLAUDE.md](./CLAUDE.md).
+Contributing
+
+Issues and pull requests are welcome!
+See CLAUDE.md for the development guide.
+Licensed under the MIT License.
